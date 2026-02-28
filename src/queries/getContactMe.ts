@@ -1,25 +1,15 @@
 // queries/getContactMe.ts
-import datoCMSClient from './datoCMSClient';
 import { ContactMe } from '../types';
 
-const GET_CONTACT_ME = `
-  query {
-    contactMe {
-      profilePicture {
-        url
-      }
-      name
-      title
-      summary
-      companyUniversity
-      linkedinLink
-      email
-      phoneNumber
-    }
-  }
-`;
-
 export async function getContactMe(): Promise<ContactMe> {
-  const data = await datoCMSClient.request<{ contactMe: ContactMe }>(GET_CONTACT_ME);
-  return data.contactMe;
+  return {
+    profilePicture: { url: "" },
+    name: "Uday Pandey",
+    title: "Data Science and Business Analyst",
+    summary: "Data Science graduate student at UConn passionate about AI, machine learning, and real-world problem solving. Let's build something impactful together.",
+    companyUniversity: "University of Connecticut",
+    linkedinLink: "https://www.linkedin.com/in/uday-pandey-18b53b166/",
+    email: "uday.pandey@uconn.edu",
+    phoneNumber: "+1 8607066872"
+  };
 }
